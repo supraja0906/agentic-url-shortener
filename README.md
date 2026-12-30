@@ -27,8 +27,9 @@ about it.
 - Modular monolith: `shortener` | `orchestration` | `scenarios` in one deployable
 - H2 in-memory database by default — **one command, no setup, no AI API key**
 - Postgres profile + `docker-compose.yml` for the production path
-- Agent executors are deterministic by default behind an `AgentExecutor` interface,
-  with an LLM adapter stub showing where a live model plugs in
+- Agent executors are deterministic by default behind an `AgentExecutor` interface;
+  set `AGENTIC_EXECUTOR=llm` to run the same governed pipeline on a live LLM
+  through any OpenAI-compatible endpoint (see [Live LLM mode](#live-llm-mode))
 
 ## Where each requirement is met
 
@@ -44,8 +45,8 @@ about it.
 | Audit-grade observability, traceability, decision lineage | Append-only audit log in `orchestration/PipelineRun.java`; cross-stage context in `StageContext.java`; `GET /runs/{id}/audit`, `/artifacts`, `/decisions` |
 | Reliability metrics (success rate, retry/rollback frequency, MTTR, latency) | `orchestration/MetricsService.java`; `GET /api/orchestration/metrics`; `evidence/metrics.json` |
 | Dynamic re-planning when upstream outputs change | `PipelineEngine` invalidation of the changed node plus downstream dependents; `POST /runs/{id}/replan?changedNode=architecture`; `PipelineEngineTest` |
-| Controlled agent autonomy | Deterministic executors behind `orchestration/AgentExecutor.java`, LLM port in `LlmAgentExecutor.java`; agents execute inside gates/approvals/guardrails — see [How AI-DLC is implemented](#how-ai-dlc-is-implemented-in-this-project) |
-| Production-quality code, APIs, analytics, reliability features, tests | `shortener/` module (`POST /api/links`, `GET /{code}`, `GET /api/links/{code}/stats`, `DELETE /api/links/{code}`, health endpoint); 31 tests across `LinkApiIntegrationTest`, `ConcurrentAliasTest`, `RateLimitTest`, `CodeGeneratorTest`, `PipelineEngineTest`, `ScenarioIntegrationTest`; CI in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| Controlled agent autonomy | Deterministic executors by default behind `orchestration/AgentExecutor.java`; live LLM adapter in `LlmAgentExecutor.java` (`AGENTIC_EXECUTOR=llm`, any OpenAI-compatible endpoint, stub-tested); agents execute inside gates/approvals/guardrails either way — see [Live LLM mode](#live-llm-mode) |
+| Production-quality code, APIs, analytics, reliability features, tests | `shortener/` module (`POST /api/links`, `GET /{code}`, `GET /api/links/{code}/stats`, `DELETE /api/links/{code}`, health endpoint); 38 tests across `LinkApiIntegrationTest`, `ConcurrentAliasTest`, `RateLimitTest`, `CodeGeneratorTest`, `PipelineEngineTest`, `ScenarioIntegrationTest`, `LlmAgentExecutorTest`; CI in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | Three scenarios: greenfield, brownfield, ambiguous | `scenarios/ScenarioFactory.java`; `POST /api/orchestration/scenarios/{name}/run`; [`docs/scenarios.md`](docs/scenarios.md); real captured runs in [`evidence/`](evidence/README.md) |
 | Architecture, setup, testing approach | This README, [`docs/architecture.md`](docs/architecture.md), [`aidlc/operations/runbook.md`](aidlc/operations/runbook.md) |
 | Engineering summary: plan/rationale, artifacts, risks, trade-offs, assumptions, limitations | [`docs/engineering-summary.md`](docs/engineering-summary.md), [`aidlc/inception/risk-register.md`](aidlc/inception/risk-register.md) |
@@ -219,9 +220,62 @@ enforces what the lifecycle promises:
   latency are exposed as reliability metrics.
 
 Agent executors are deterministic by default behind the `AgentExecutor` interface,
-with an LLM adapter stub showing where a live model plugs in. That is deliberate:
-the governance is the product, the model is a replaceable port, and the whole
-lifecycle stays runnable and testable offline with no API key.
+and the same pipeline can run on a live LLM (next section) without any gate,
+approval, or audit behavior changing. That is deliberate: the governance is the
+product, the model is a replaceable port, and the default lifecycle stays runnable
+and testable offline with no API key.
+
+## Live LLM mode
+
+By default the stage executors are deterministic: the whole system runs and tests
+offline, reproducibly, with no API key. Setting `AGENTIC_EXECUTOR=llm` swaps the
+stage worker for a live model behind the same `AgentExecutor` port — the DAG,
+gates, human approvals, policy checks, retries, fallback, rollback, and audit are
+identical. The adapter (`LlmAgentExecutor`, JDK `HttpClient`, no extra dependency)
+calls any OpenAI-compatible chat-completions endpoint, builds each stage prompt
+from the cross-stage context (requirement, upstream artifacts, decisions), requires
+structured JSON back (`summary`, `artifact`, `decision`), and turns HTTP errors,
+timeouts, and malformed output into stage failures that the engine's retry /
+fallback / rollback machinery handles.
+
+| Environment variable | Default | Meaning |
+|---|---|---|
+| `AGENTIC_EXECUTOR` | `deterministic` | `llm` enables live mode |
+| `LLM_API_KEY` | _(unset)_ | Provider key; required for remote endpoints, never logged |
+| `LLM_MODEL` | `gpt-4o-mini` | Model name for your provider |
+| `LLM_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible base URL (other providers, gateways, or a local server) |
+| `LLM_TIMEOUT_SECONDS` | `60` | Per-request timeout |
+
+Windows PowerShell:
+
+```powershell
+$env:AGENTIC_EXECUTOR = "llm"
+$env:LLM_API_KEY = "<your provider key>"
+$env:LLM_MODEL = "gpt-4o-mini"
+.\mvnw.cmd spring-boot:run
+```
+
+bash:
+
+```bash
+AGENTIC_EXECUTOR=llm LLM_API_KEY="<your provider key>" LLM_MODEL=gpt-4o-mini \
+  ./mvnw spring-boot:run
+```
+
+Then run a scenario exactly as in deterministic mode, e.g.
+`POST /api/orchestration/scenarios/greenfield/run?autoApprove=true`.
+
+**Security note:** in live mode the requirement text and upstream stage artifacts
+are sent to the configured provider. Do not enable it with data you cannot share
+with that provider, and keep the key in the environment — never in code or commits.
+
+**Honest status:** the adapter is unit-tested against a stub chat-completions
+endpoint (success parsing, HTTP 500, malformed JSON, missing key) and the
+deterministic suite is unchanged, but live mode has not been run against a real
+provider key in this submission, and model output quality is not evaluated. A
+model that returns poor stage output will fail gates or approvals — by design,
+that is the governance working, not a bypass around it.
+
 
 ## Docs
 
@@ -232,7 +286,8 @@ lifecycle stays runnable and testable offline with no API key.
 
 ## Honest limitations
 
-Deterministic agent executors instead of a live LLM (the model is a replaceable port;
-governance is the product), in-memory run/audit state, per-instance cache and rate
+Live LLM mode is implemented but was tested against a stub endpoint, not a real
+provider key, and model output quality is not evaluated; deterministic executors
+remain the default. In-memory run/audit state, per-instance cache and rate
 limiter, click-count analytics only, no auth/accounts. Each is discussed with its
 production path in the engineering summary.

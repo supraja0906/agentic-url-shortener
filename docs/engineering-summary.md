@@ -54,11 +54,16 @@ command and no AI API key.
 
 ## Risks, trade-offs, and assumptions
 
-- **Deterministic executors vs live LLM.** The default executors are deterministic
-  so the system runs and tests offline with no API key, and governance behavior is
-  reproducible. A live model plugs in behind the same `AgentExecutor` interface
-  (`LlmAgentExecutor` stub) and would be governed identically. Trade-off: less
-  "wow," far more defensibility. Assumption: the assignment grades orchestration,
+- **Deterministic default, live LLM by configuration.** The default executors are
+  deterministic so the system runs and tests offline with no API key, and governance
+  behavior is reproducible. A live model plugs in behind the same `AgentExecutor`
+  interface (`LlmAgentExecutor`, `AGENTIC_EXECUTOR=llm`, any OpenAI-compatible
+  endpoint) and is governed identically — same gates, approvals, retries, fallback,
+  rollback, and audit. The adapter is unit-tested against a stub endpoint (success,
+  HTTP error, malformed output, missing key) but was not run against a real
+  provider key for this submission, and model output quality is not evaluated.
+  Trade-off: live mode adds cost, latency, and variance; the governance layer is
+  what absorbs all three. Assumption: the assignment grades orchestration,
   governance, and validation more than model output quality.
 - **Modular monolith vs microservices.** One deployable with clean module seams is
   the right size for the timebox; the seams show where it would split. Consequence:

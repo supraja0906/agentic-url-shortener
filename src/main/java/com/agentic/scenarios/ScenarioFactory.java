@@ -1,6 +1,8 @@
 package com.agentic.scenarios;
 
 import com.agentic.orchestration.AgentExecutor;
+import com.agentic.orchestration.LlmAgentExecutor;
+import com.agentic.orchestration.LlmExecutorProperties;
 import com.agentic.orchestration.PipelineDefinition;
 import com.agentic.orchestration.PipelineNode;
 import com.agentic.orchestration.Policies;
@@ -18,13 +20,23 @@ import java.util.concurrent.atomic.AtomicInteger;
  * same governed DAG shape — Requirements -> Architecture -> Implementation ->
  * {Testing ∥ Documentation ∥ Security/Policy} -> Release Readiness — with
  * scenario-specific context, artifacts, and approval points. Executors are
- * deterministic (see {@code AgentExecutor} for why) and produce real artifacts in
- * the cross-stage context store that downstream stages and policy gates consume.
+ * deterministic by default and produce real artifacts in the cross-stage context
+ * store that downstream stages and policy gates consume. With
+ * {@code AGENTIC_EXECUTOR=llm} the same stages run on a live LLM behind the same
+ * port; gates, approvals, policy, and audit are identical either way.
  */
 @Component
 public class ScenarioFactory {
 
     public record Scenario(PipelineDefinition definition, StageContext context) {
+    }
+
+    private final LlmExecutorProperties executorProperties;
+    private final AgentExecutor llmExecutor;
+
+    public ScenarioFactory(LlmExecutorProperties executorProperties) {
+        this.executorProperties = executorProperties;
+        this.llmExecutor = new LlmAgentExecutor(executorProperties);
     }
 
     public Scenario create(String name, String failAt) {
@@ -122,11 +134,16 @@ public class ScenarioFactory {
         return new PipelineDefinition(nodes);
     }
 
-    /** Wraps an executor so a reviewer can inject a permanent failure at a node. */
+    /**
+     * Wraps an executor so a reviewer can inject a permanent failure at a node.
+     * In live-LLM mode the stage worker is swapped for the LLM adapter; the DAG,
+     * gates, approvals, and fallback (deterministic, reduced scope) do not change.
+     */
     private PipelineNode.Builder node(String id, AgentExecutor executor, String failAt) {
+        AgentExecutor stageExecutor = executorProperties.isLlmMode() ? llmExecutor : executor;
         AgentExecutor effective = id.equals(failAt)
                 ? (nodeId, ctx) -> StageResult.fail("Injected failure at '" + id + "' (demo)")
-                : executor;
+                : stageExecutor;
         return PipelineNode.builder(id, effective);
     }
 

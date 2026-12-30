@@ -110,18 +110,23 @@ controlled autonomy is working rather than assuming it.
 Agents act autonomously *inside* their stage; humans own the high-impact decisions at
 approval checkpoints, and policy gates bound what any agent output may do. Executors
 are deterministic by default behind the `AgentExecutor` interface so the system runs
-and tests offline with no AI API key. `LlmAgentExecutor` is the adapter stub showing
-where a live model plugs in: prompt from context, scoped tools, structured output
-validated at the exit gate — governed by exactly the same retries, fallback,
-approvals, and audit. The governance is the product; the model is a replaceable
-worker.
+and tests offline with no AI API key. `LlmAgentExecutor` is the live adapter:
+with `AGENTIC_EXECUTOR=llm` it builds each stage prompt from the cross-stage
+context, calls any OpenAI-compatible chat-completions endpoint via the JDK
+HttpClient, requires structured JSON (`summary`/`artifact`/`decision`), and maps
+HTTP errors, timeouts, and malformed output to stage failures — governed by
+exactly the same retries, fallback, approvals, policy gates, and audit. Provider,
+model, and key are environment configuration (`LLM_BASE_URL`, `LLM_MODEL`,
+`LLM_API_KEY`); the key is never logged. The adapter is stub-tested
+(`LlmAgentExecutorTest`); it has not been run against a real provider key in this
+submission. The governance is the product; the model is a replaceable worker.
 
 ## Key decisions and trade-offs
 
 | Decision | Why | Trade-off accepted |
 |---|---|---|
 | Modular monolith | Right size for the scope; seams show the split points | Single deployable; cache/rate limiter are per-instance |
-| Deterministic executors, LLM as port | Runnable/testable offline; reproducible governance behavior | Less "wow" than a live model; far more defensible |
+| Deterministic default, live LLM as port | Runnable/testable offline and reproducible by default; live model available by configuration | Live mode adds provider cost, latency, and output variance; governance must (and does) absorb it |
 | H2 default, Postgres profile | Zero-friction review run; production path provided | H2 behavior differs subtly from Postgres |
 | 302 redirect | Analytics + disable/expiry stay effective | Slightly more redirect traffic than 301 |
 | Async click recording | Redirect stays fast and never fails on analytics | A click can be lost on process death |
