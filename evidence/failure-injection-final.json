@@ -1,0 +1,18 @@
+{
+  "runId": "bfb80db9",
+  "scenario": "greenfield",
+  "status": "FAILED",
+  "nodeStates": {
+    "architecture": "ROLLED_BACK",
+    "documentation": "SUCCEEDED",
+    "implementation": "ROLLED_BACK",
+    "release-readiness": "FAILED",
+    "requirements": "SUCCEEDED",
+    "security-policy": "SUCCEEDED",
+    "testing": "SUCCEEDED"
+  },
+  "latencyMillis": 401,
+  "retries": 3,
+  "rollbacks": 2,
+  "mttrMillis": 100.0
+}

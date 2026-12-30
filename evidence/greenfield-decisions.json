@@ -1,0 +1,58 @@
+[
+  {
+    "id": "adc3eb38",
+    "nodeId": "requirements",
+    "summary": "Requirement normalized with acceptance criteria",
+    "parentDecisionId": null,
+    "timestamp": "2026-12-30T17:41:44.375545728Z"
+  },
+  {
+    "id": "49802567",
+    "nodeId": "architecture",
+    "summary": "Approved: Public API design needs human approval",
+    "parentDecisionId": "adc3eb38",
+    "timestamp": "2026-12-30T17:41:44.376704274Z"
+  },
+  {
+    "id": "6d5a56d0",
+    "nodeId": "architecture",
+    "summary": "Architecture designed; high-impact change flagged for approval",
+    "parentDecisionId": "49802567",
+    "timestamp": "2026-12-30T17:41:44.376767569Z"
+  },
+  {
+    "id": "47698b1c",
+    "nodeId": "implementation",
+    "summary": "Implementation complete after bounded retry",
+    "parentDecisionId": "6d5a56d0",
+    "timestamp": "2026-12-30T17:41:44.479369905Z"
+  },
+  {
+    "id": "7b4f0f9d",
+    "nodeId": "testing",
+    "summary": "Validation passed; coverage 87% clears the 80% release floor",
+    "parentDecisionId": "47698b1c",
+    "timestamp": "2026-12-30T17:41:44.479842122Z"
+  },
+  {
+    "id": "69d74d36",
+    "nodeId": "security-policy",
+    "summary": "Security/policy checks passed",
+    "parentDecisionId": "7b4f0f9d",
+    "timestamp": "2026-12-30T17:41:44.480072107Z"
+  },
+  {
+    "id": "f3d7cefe",
+    "nodeId": "release-readiness",
+    "summary": "Approved: Release needs human approval",
+    "parentDecisionId": "69d74d36",
+    "timestamp": "2026-12-30T17:41:44.483430660Z"
+  },
+  {
+    "id": "7da1dbb7",
+    "nodeId": "release-readiness",
+    "summary": "Release readiness verified against all gates",
+    "parentDecisionId": "f3d7cefe",
+    "timestamp": "2026-12-30T17:41:44.483463309Z"
+  }
+]

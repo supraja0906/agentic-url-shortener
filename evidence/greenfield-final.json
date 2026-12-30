@@ -1,0 +1,18 @@
+{
+  "runId": "47e445b1",
+  "scenario": "greenfield",
+  "status": "COMPLETED",
+  "nodeStates": {
+    "architecture": "SUCCEEDED",
+    "documentation": "SUCCEEDED",
+    "implementation": "SUCCEEDED",
+    "release-readiness": "SUCCEEDED",
+    "requirements": "SUCCEEDED",
+    "security-policy": "SUCCEEDED",
+    "testing": "SUCCEEDED"
+  },
+  "latencyMillis": 110,
+  "retries": 1,
+  "rollbacks": 0,
+  "mttrMillis": 102.0
+}

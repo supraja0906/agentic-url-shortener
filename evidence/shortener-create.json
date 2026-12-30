@@ -1,0 +1,8 @@
+{
+  "code": "promo",
+  "shortUrl": "http://localhost:8080/promo",
+  "longUrl": "https://example.com/promo",
+  "createdAt": "2026-12-30T17:41:43.677151045Z",
+  "expiresAt": null,
+  "enabled": true
+}

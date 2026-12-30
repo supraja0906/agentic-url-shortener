@@ -1,0 +1,10 @@
+{
+  "code": "promo",
+  "longUrl": "https://example.com/promo",
+  "clickCount": 1,
+  "createdAt": "2026-12-30T17:41:43.677151Z",
+  "expiresAt": null,
+  "lastAccessedAt": "2026-12-30T17:41:43.816780Z",
+  "enabled": true,
+  "expired": false
+}

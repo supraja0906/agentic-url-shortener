@@ -1,0 +1,18 @@
+{
+  "runId": "b43f6355",
+  "scenario": "brownfield",
+  "status": "COMPLETED",
+  "nodeStates": {
+    "architecture": "SUCCEEDED",
+    "documentation": "SUCCEEDED",
+    "implementation": "SUCCEEDED",
+    "release-readiness": "SUCCEEDED",
+    "requirements": "SUCCEEDED",
+    "security-policy": "SUCCEEDED",
+    "testing": "SUCCEEDED"
+  },
+  "latencyMillis": 379,
+  "retries": 1,
+  "rollbacks": 0,
+  "mttrMillis": 100.0
+}

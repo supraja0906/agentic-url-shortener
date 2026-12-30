@@ -1,0 +1,212 @@
+[
+  {
+    "seq": 1,
+    "timestamp": "2026-12-30T17:41:44.373951629Z",
+    "nodeId": "-",
+    "type": "RUN_STARTED",
+    "detail": "Scenario 'greenfield' started"
+  },
+  {
+    "seq": 2,
+    "timestamp": "2026-12-30T17:41:44.375195163Z",
+    "nodeId": "requirements",
+    "type": "ENTRY_GATE_PASSED",
+    "detail": "Entry gate passed"
+  },
+  {
+    "seq": 3,
+    "timestamp": "2026-12-30T17:41:44.375202113Z",
+    "nodeId": "requirements",
+    "type": "NODE_STARTED",
+    "detail": "Stage execution started"
+  },
+  {
+    "seq": 4,
+    "timestamp": "2026-12-30T17:41:44.375579939Z",
+    "nodeId": "requirements",
+    "type": "NODE_SUCCEEDED",
+    "detail": "Requirement understood, normalized, and decomposed"
+  },
+  {
+    "seq": 5,
+    "timestamp": "2026-12-30T17:41:44.376373238Z",
+    "nodeId": "architecture",
+    "type": "ENTRY_GATE_PASSED",
+    "detail": "Entry gate passed"
+  },
+  {
+    "seq": 6,
+    "timestamp": "2026-12-30T17:41:44.376409182Z",
+    "nodeId": "architecture",
+    "type": "APPROVAL_REQUESTED",
+    "detail": "Human approval required: Public API design needs human approval"
+  },
+  {
+    "seq": 7,
+    "timestamp": "2026-12-30T17:41:44.376645326Z",
+    "nodeId": "architecture",
+    "type": "APPROVAL_GRANTED",
+    "detail": "Human approved: Public API design needs human approval"
+  },
+  {
+    "seq": 8,
+    "timestamp": "2026-12-30T17:41:44.376711545Z",
+    "nodeId": "architecture",
+    "type": "NODE_STARTED",
+    "detail": "Stage execution started"
+  },
+  {
+    "seq": 9,
+    "timestamp": "2026-12-30T17:41:44.376773208Z",
+    "nodeId": "architecture",
+    "type": "NODE_SUCCEEDED",
+    "detail": "Architecture and API/schema design complete"
+  },
+  {
+    "seq": 10,
+    "timestamp": "2026-12-30T17:41:44.376835291Z",
+    "nodeId": "implementation",
+    "type": "ENTRY_GATE_PASSED",
+    "detail": "Entry gate passed"
+  },
+  {
+    "seq": 11,
+    "timestamp": "2026-12-30T17:41:44.376836482Z",
+    "nodeId": "implementation",
+    "type": "NODE_STARTED",
+    "detail": "Stage execution started"
+  },
+  {
+    "seq": 12,
+    "timestamp": "2026-12-30T17:41:44.378161458Z",
+    "nodeId": "implementation",
+    "type": "NODE_ATTEMPT_FAILED",
+    "detail": "Attempt 1/3 failed: Transient tool failure (simulated): code generation timed out"
+  },
+  {
+    "seq": 13,
+    "timestamp": "2026-12-30T17:41:44.379042889Z",
+    "nodeId": "implementation",
+    "type": "RETRY_SCHEDULED",
+    "detail": "Bounded retry 1 after 100 ms backoff"
+  },
+  {
+    "seq": 14,
+    "timestamp": "2026-12-30T17:41:44.479651136Z",
+    "nodeId": "implementation",
+    "type": "NODE_RECOVERED",
+    "detail": "Recovered after failure in 102 ms"
+  },
+  {
+    "seq": 15,
+    "timestamp": "2026-12-30T17:41:44.479654621Z",
+    "nodeId": "implementation",
+    "type": "NODE_SUCCEEDED",
+    "detail": "Implementation complete"
+  },
+  {
+    "seq": 16,
+    "timestamp": "2026-12-30T17:41:44.479803885Z",
+    "nodeId": "testing",
+    "type": "ENTRY_GATE_PASSED",
+    "detail": "Entry gate passed"
+  },
+  {
+    "seq": 17,
+    "timestamp": "2026-12-30T17:41:44.479805978Z",
+    "nodeId": "testing",
+    "type": "NODE_STARTED",
+    "detail": "Stage execution started"
+  },
+  {
+    "seq": 18,
+    "timestamp": "2026-12-30T17:41:44.479847480Z",
+    "nodeId": "testing",
+    "type": "NODE_SUCCEEDED",
+    "detail": "Tests passed; coverage 87%"
+  },
+  {
+    "seq": 19,
+    "timestamp": "2026-12-30T17:41:44.480037195Z",
+    "nodeId": "security-policy",
+    "type": "ENTRY_GATE_PASSED",
+    "detail": "Entry gate passed"
+  },
+  {
+    "seq": 20,
+    "timestamp": "2026-12-30T17:41:44.480038016Z",
+    "nodeId": "security-policy",
+    "type": "NODE_STARTED",
+    "detail": "Stage execution started"
+  },
+  {
+    "seq": 21,
+    "timestamp": "2026-12-30T17:41:44.480125187Z",
+    "nodeId": "documentation",
+    "type": "ENTRY_GATE_PASSED",
+    "detail": "Entry gate passed"
+  },
+  {
+    "seq": 22,
+    "timestamp": "2026-12-30T17:41:44.480129633Z",
+    "nodeId": "documentation",
+    "type": "NODE_STARTED",
+    "detail": "Stage execution started"
+  },
+  {
+    "seq": 23,
+    "timestamp": "2026-12-30T17:41:44.480148592Z",
+    "nodeId": "documentation",
+    "type": "NODE_SUCCEEDED",
+    "detail": "Documentation complete"
+  },
+  {
+    "seq": 24,
+    "timestamp": "2026-12-30T17:41:44.480195442Z",
+    "nodeId": "security-policy",
+    "type": "NODE_SUCCEEDED",
+    "detail": "Security and policy checks passed"
+  },
+  {
+    "seq": 25,
+    "timestamp": "2026-12-30T17:41:44.483383119Z",
+    "nodeId": "release-readiness",
+    "type": "ENTRY_GATE_PASSED",
+    "detail": "Entry gate passed"
+  },
+  {
+    "seq": 26,
+    "timestamp": "2026-12-30T17:41:44.483392533Z",
+    "nodeId": "release-readiness",
+    "type": "APPROVAL_REQUESTED",
+    "detail": "Human approval required: Release needs human approval"
+  },
+  {
+    "seq": 27,
+    "timestamp": "2026-12-30T17:41:44.483395998Z",
+    "nodeId": "release-readiness",
+    "type": "APPROVAL_GRANTED",
+    "detail": "Human approved: Release needs human approval"
+  },
+  {
+    "seq": 28,
+    "timestamp": "2026-12-30T17:41:44.483433404Z",
+    "nodeId": "release-readiness",
+    "type": "NODE_STARTED",
+    "detail": "Stage execution started"
+  },
+  {
+    "seq": 29,
+    "timestamp": "2026-12-30T17:41:44.483469629Z",
+    "nodeId": "release-readiness",
+    "type": "NODE_SUCCEEDED",
+    "detail": "Release readiness verified"
+  },
+  {
+    "seq": 30,
+    "timestamp": "2026-12-30T17:41:44.484206122Z",
+    "nodeId": "-",
+    "type": "RUN_COMPLETED",
+    "detail": "All stages passed their gates; latency 110 ms"
+  }
+]

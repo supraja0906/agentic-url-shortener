@@ -1,0 +1,12 @@
+{
+  "totalRuns": 4,
+  "completedRuns": 3,
+  "failedRuns": 1,
+  "successRate": 0.75,
+  "totalRetries": 6,
+  "retriesPerRun": 1.5,
+  "totalRollbacks": 2,
+  "rollbacksPerRun": 0.5,
+  "mttrMillis": 100.5,
+  "averageLatencyMillis": 247.75
+}

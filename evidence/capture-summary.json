@@ -1,0 +1,95 @@
+{
+  "create_status": 201,
+  "redirect_status": 302,
+  "redirect_location": "https://example.com/promo",
+  "stats": {
+    "code": "promo",
+    "longUrl": "https://example.com/promo",
+    "clickCount": 1,
+    "createdAt": "2026-12-30T17:41:43.677151Z",
+    "expiresAt": null,
+    "lastAccessedAt": "2026-12-30T17:41:43.816780Z",
+    "enabled": true,
+    "expired": false
+  },
+  "greenfield": {
+    "runId": "47e445b1",
+    "status": "COMPLETED",
+    "retries": 1,
+    "rollbacks": 0,
+    "latencyMillis": 110,
+    "mttrMillis": 102.0,
+    "nodeStates": {
+      "architecture": "SUCCEEDED",
+      "documentation": "SUCCEEDED",
+      "implementation": "SUCCEEDED",
+      "release-readiness": "SUCCEEDED",
+      "requirements": "SUCCEEDED",
+      "security-policy": "SUCCEEDED",
+      "testing": "SUCCEEDED"
+    }
+  },
+  "brownfield": {
+    "runId": "b43f6355",
+    "status": "COMPLETED",
+    "retries": 1,
+    "rollbacks": 0,
+    "latencyMillis": 379,
+    "mttrMillis": 100.0,
+    "nodeStates": {
+      "architecture": "SUCCEEDED",
+      "documentation": "SUCCEEDED",
+      "implementation": "SUCCEEDED",
+      "release-readiness": "SUCCEEDED",
+      "requirements": "SUCCEEDED",
+      "security-policy": "SUCCEEDED",
+      "testing": "SUCCEEDED"
+    }
+  },
+  "ambiguous": {
+    "runId": "fa0a6aa2",
+    "status": "COMPLETED",
+    "retries": 1,
+    "rollbacks": 0,
+    "latencyMillis": 101,
+    "mttrMillis": 100.0,
+    "nodeStates": {
+      "architecture": "SUCCEEDED",
+      "clarification": "SUCCEEDED",
+      "documentation": "SUCCEEDED",
+      "implementation": "SUCCEEDED",
+      "release-readiness": "SUCCEEDED",
+      "requirements": "SUCCEEDED",
+      "security-policy": "SUCCEEDED",
+      "testing": "SUCCEEDED"
+    }
+  },
+  "failure-injection": {
+    "runId": "bfb80db9",
+    "status": "FAILED",
+    "retries": 3,
+    "rollbacks": 2,
+    "nodeStates": {
+      "architecture": "ROLLED_BACK",
+      "documentation": "SUCCEEDED",
+      "implementation": "ROLLED_BACK",
+      "release-readiness": "FAILED",
+      "requirements": "SUCCEEDED",
+      "security-policy": "SUCCEEDED",
+      "testing": "SUCCEEDED"
+    }
+  },
+  "metrics": {
+    "totalRuns": 4,
+    "completedRuns": 3,
+    "failedRuns": 1,
+    "successRate": 0.75,
+    "totalRetries": 6,
+    "retriesPerRun": 1.5,
+    "totalRollbacks": 2,
+    "rollbacksPerRun": 0.5,
+    "mttrMillis": 100.5,
+    "averageLatencyMillis": 247.75
+  },
+  "captured_at_utc": "2026-12-30T17:41:46.154750+00:00"
+}

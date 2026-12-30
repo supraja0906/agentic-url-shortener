@@ -1,0 +1,80 @@
+[
+  {
+    "before_approve_status": "WAITING_APPROVAL",
+    "nodeStates": {
+      "architecture": "WAITING_APPROVAL",
+      "documentation": "PENDING",
+      "implementation": "PENDING",
+      "release-readiness": "PENDING",
+      "requirements": "SUCCEEDED",
+      "security-policy": "PENDING",
+      "testing": "PENDING"
+    }
+  },
+  {
+    "approve_http_status": 200,
+    "response": {
+      "runId": "b43f6355",
+      "scenario": "brownfield",
+      "status": "WAITING_APPROVAL",
+      "nodeStates": {
+        "architecture": "WAITING_APPROVAL",
+        "documentation": "PENDING",
+        "implementation": "PENDING",
+        "release-readiness": "PENDING",
+        "requirements": "SUCCEEDED",
+        "security-policy": "PENDING",
+        "testing": "PENDING"
+      },
+      "latencyMillis": 39,
+      "retries": 0,
+      "rollbacks": 0,
+      "mttrMillis": 0.0
+    }
+  },
+  {
+    "before_approve_status": "WAITING_APPROVAL",
+    "nodeStates": {
+      "architecture": "SUCCEEDED",
+      "documentation": "SUCCEEDED",
+      "implementation": "SUCCEEDED",
+      "release-readiness": "WAITING_APPROVAL",
+      "requirements": "SUCCEEDED",
+      "security-policy": "SUCCEEDED",
+      "testing": "SUCCEEDED"
+    }
+  },
+  {
+    "approve_http_status": 200,
+    "response": {
+      "runId": "b43f6355",
+      "scenario": "brownfield",
+      "status": "WAITING_APPROVAL",
+      "nodeStates": {
+        "architecture": "SUCCEEDED",
+        "documentation": "SUCCEEDED",
+        "implementation": "SUCCEEDED",
+        "release-readiness": "WAITING_APPROVAL",
+        "requirements": "SUCCEEDED",
+        "security-policy": "SUCCEEDED",
+        "testing": "SUCCEEDED"
+      },
+      "latencyMillis": 379,
+      "retries": 1,
+      "rollbacks": 0,
+      "mttrMillis": 100.0
+    }
+  },
+  {
+    "before_approve_status": "COMPLETED",
+    "nodeStates": {
+      "architecture": "SUCCEEDED",
+      "documentation": "SUCCEEDED",
+      "implementation": "SUCCEEDED",
+      "release-readiness": "SUCCEEDED",
+      "requirements": "SUCCEEDED",
+      "security-policy": "SUCCEEDED",
+      "testing": "SUCCEEDED"
+    }
+  }
+]

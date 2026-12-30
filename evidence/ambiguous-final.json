@@ -1,0 +1,19 @@
+{
+  "runId": "fa0a6aa2",
+  "scenario": "ambiguous",
+  "status": "COMPLETED",
+  "nodeStates": {
+    "architecture": "SUCCEEDED",
+    "clarification": "SUCCEEDED",
+    "documentation": "SUCCEEDED",
+    "implementation": "SUCCEEDED",
+    "release-readiness": "SUCCEEDED",
+    "requirements": "SUCCEEDED",
+    "security-policy": "SUCCEEDED",
+    "testing": "SUCCEEDED"
+  },
+  "latencyMillis": 101,
+  "retries": 1,
+  "rollbacks": 0,
+  "mttrMillis": 100.0
+}

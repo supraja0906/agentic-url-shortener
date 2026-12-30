@@ -1,0 +1,65 @@
+[
+  {
+    "id": "f9d13893",
+    "nodeId": "clarification",
+    "summary": "Ambiguity surfaced; assumptions A1-A3 adopted pending approval",
+    "parentDecisionId": null,
+    "timestamp": "2026-12-30T17:41:45.417556673Z"
+  },
+  {
+    "id": "47a4d0b4",
+    "nodeId": "requirements",
+    "summary": "Requirement normalized with acceptance criteria",
+    "parentDecisionId": "f9d13893",
+    "timestamp": "2026-12-30T17:41:45.417692156Z"
+  },
+  {
+    "id": "1eaef6d8",
+    "nodeId": "architecture",
+    "summary": "Approved: Normalized requirement and assumptions need human sign-off before design",
+    "parentDecisionId": "47a4d0b4",
+    "timestamp": "2026-12-30T17:41:45.417783904Z"
+  },
+  {
+    "id": "807fae23",
+    "nodeId": "architecture",
+    "summary": "Architecture designed; high-impact change flagged for approval",
+    "parentDecisionId": "1eaef6d8",
+    "timestamp": "2026-12-30T17:41:45.417821540Z"
+  },
+  {
+    "id": "4a30fd79",
+    "nodeId": "implementation",
+    "summary": "Implementation complete after bounded retry",
+    "parentDecisionId": "807fae23",
+    "timestamp": "2026-12-30T17:41:45.518148766Z"
+  },
+  {
+    "id": "fd8e9a08",
+    "nodeId": "testing",
+    "summary": "Validation passed; coverage 87% clears the 80% release floor",
+    "parentDecisionId": "4a30fd79",
+    "timestamp": "2026-12-30T17:41:45.518670558Z"
+  },
+  {
+    "id": "ef5932fb",
+    "nodeId": "security-policy",
+    "summary": "Security/policy checks passed",
+    "parentDecisionId": "4a30fd79",
+    "timestamp": "2026-12-30T17:41:45.518677188Z"
+  },
+  {
+    "id": "a628c3ba",
+    "nodeId": "release-readiness",
+    "summary": "Approved: Release needs human approval",
+    "parentDecisionId": "ef5932fb",
+    "timestamp": "2026-12-30T17:41:45.518852320Z"
+  },
+  {
+    "id": "1e1d7202",
+    "nodeId": "release-readiness",
+    "summary": "Release readiness verified against all gates",
+    "parentDecisionId": "a628c3ba",
+    "timestamp": "2026-12-30T17:41:45.518891018Z"
+  }
+]

@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: agentic-url-shortener
+  datasource:
+    # H2 in-memory by default: one-command run, no external services, no API keys.
+    url: jdbc:h2:mem:shortener;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jpa.defer-datasource-initialization: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  # Base used when rendering the short URL in API responses.
+  base-url: http://localhost:8080
+  rate-limit:
+    # Fixed-window limit on POST /api/links, per client IP.
+    max-requests-per-minute: 100
+  orchestration:
+    # Base delay for bounded-retry backoff (doubles per attempt).
+    retry-backoff-base-ms: 100
+    # How long a run waits for a human approval before safe-stopping.
+    approval-timeout-seconds: 3600

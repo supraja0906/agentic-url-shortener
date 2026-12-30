@@ -1,0 +1,2 @@
+GET /promo -> HTTP 302
+Location: https://example.com/promo
